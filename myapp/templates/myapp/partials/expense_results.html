@@ -1,0 +1,28 @@
+<div id="expense-results" class="expense-results">
+  {% if filter_error %}<p class="filter-error" role="alert">{{ filter_error }}</p>{% endif %}
+  <div class="table-wrap table-responsive">
+    <table>
+      <thead><tr><th>Expense</th><th>Category</th><th>Date</th><th class="align-right">Amount</th><th class="actions-head"></th></tr></thead>
+      <tbody>
+        {% for expense in expenses %}
+        <tr>
+          <td><div class="expense-title"><span><strong>{{ expense.title }}</strong>{% if expense.note %}<small>{{ expense.note|truncatechars:48 }}</small>{% endif %}</span></div></td>
+          <td><span class="category-pill">{{ expense.category }}</span></td>
+          <td class="date-cell">{{ expense.date|date:"M j, Y" }}</td>
+          <td class="amount-cell">₹{{ expense.amount|floatformat:2 }}</td>
+          <td><div class="row-actions"><a href="{% url 'expense_edit' expense.pk %}" title="Edit {{ expense.title }}">Edit</a><a class="delete-action" href="{% url 'expense_delete' expense.pk %}" title="Delete {{ expense.title }}">Delete</a></div></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5"><div class="empty-state"><strong>{% if search or category %}No matching expenses{% else %}No expenses yet{% endif %}</strong><p>{% if search or category %}Try another search or category.{% else %}Add an expense to get started.{% endif %}</p></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.paginator.count %}
+  <div class="pagination"><span>{{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }}</span><div class="page-buttons">
+    {% if page_obj.has_previous %}<a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}#transactions" hx-get="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" hx-target="#expense-results" hx-swap="outerHTML transition:true" hx-push-url="true" aria-label="Previous page">‹</a>{% else %}<span class="disabled">‹</span>{% endif %}
+    <span class="page-number">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}#transactions" hx-get="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}" hx-target="#expense-results" hx-swap="outerHTML transition:true" hx-push-url="true" aria-label="Next page">›</a>{% else %}<span class="disabled">›</span>{% endif %}
+  </div></div>
+  {% endif %}
+</div>

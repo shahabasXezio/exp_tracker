@@ -1,0 +1,5 @@
+<section class="summary-grid row g-3 mx-0" id="monthly-summary" aria-label="Monthly summary" {% if hx_partial %}hx-swap-oob="outerHTML"{% endif %}>
+  <article class="col-12 col-sm-6 col-lg-4"><div class="summary-card total-card h-100"><span class="summary-label">Total spent</span><strong class="amount-large">₹{{ monthly_total|floatformat:2 }}</strong><span class="card-foot">{{ month_start|date:"F Y" }}</span></div></article>
+  <article class="col-12 col-sm-6 col-lg-4"><div class="summary-card h-100"><span class="summary-label">Expenses</span><strong class="amount-large">{{ monthly_count }}</strong><span class="card-foot">{{ monthly_count|pluralize:"expense,expenses" }}</span></div></article>
+  <article class="col-12 col-sm-6 col-lg-4"><div class="summary-card h-100"><span class="summary-label">Top category</span><strong class="amount-large category-large">{% if top_category %}{{ top_category.category }}{% else %}—{% endif %}</strong><span class="card-foot">{% if top_category %}₹{{ top_category.total|floatformat:2 }}{% else %}No expenses this month{% endif %}</span></div></article>
+</section>

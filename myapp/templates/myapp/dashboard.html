@@ -18,11 +18,11 @@
       <label for="date-from">From</label><input class="form-control" id="date-from" type="date" name="date_from" value="{{ date_from }}" max="{{ today|date:'Y-m-d' }}" aria-label="From date">
       <label for="date-to">To</label><input class="form-control" id="date-to" type="date" name="date_to" value="{{ date_to }}" max="{{ today|date:'Y-m-d' }}" aria-label="To date">
     </div>
-    <label class="search-box"><span class="visually-hidden">Search by title</span><input class="form-control" id="expense-query" type="search" name="q" value="{{ search }}" maxlength="120" placeholder="Match title" aria-label="Search title"></label>
+    <label class="search-box"><span class="visually-hidden">Search by title</span><input class="form-control" id="expense-query" type="search" name="q" value="{{ search }}" maxlength="120" placeholder="Search title" aria-label="Search title"></label>
     <select class="form-select" id="category" name="category" aria-label="Filter category"><option value="">All categories</option>{% for value, label in categories %}<option value="{{ value }}" {% if category == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
     <select class="form-select" id="sort" name="sort" aria-label="Sort expenses"><option value="date" {% if sort == 'date' %}selected{% endif %}>Newest first</option><option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest first</option><option value="amount" {% if sort == 'amount' %}selected{% endif %}>Amount: high to low</option><option value="amount_low" {% if sort == 'amount_low' %}selected{% endif %}>Amount: low to high</option><option value="title" {% if sort == 'title' %}selected{% endif %}>Title: A to Z</option></select>
     <button class="filter-submit" type="submit">Apply</button>
-    {% if search or category or date_from or date_to or sort != 'date' %}<a class="clear-link" href="?month={{ month_value }}#transactions" hx-get="?month={{ month_value }}" hx-target="#main-area" hx-select="#main-area" hx-swap="outerHTML transition:true" hx-push-url="true">Clear</a>{% endif %}
+    {% if search or category or date_from or date_to or sort != 'date' or filter_error %}<a class="clear-link" href="?month={{ month_value }}#transactions" hx-get="?month={{ month_value }}" hx-target="#main-area" hx-select="#main-area" hx-swap="outerHTML transition:true" hx-push-url="true">Clear</a>{% endif %}
   </form>
   {% include 'myapp/partials/expense_results.html' %}
 </section>

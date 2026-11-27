@@ -1,12 +1,12 @@
 {% extends 'myapp/base.html' %}
 {% block title %}{% if is_edit %}Edit expense{% else %}Add expense{% endif %} — Spendly{% endblock %}
 {% block content %}
-<div class="form-page"><a class="back-link" href="{% url 'dashboard' %}">← <span>Back to overview</span></a><div class="form-heading"><div class="eyebrow">{{ is_edit|yesno:'UPDATE AN ENTRY,NEW ENTRY' }}</div><h1>{% if is_edit %}Edit expense{% else %}Add an expense{% endif %}</h1><p class="subtitle">A few details are all it takes to keep things clear.</p></div>
-<form method="post" class="expense-form" novalidate>{% csrf_token %}
+<div class="form-page"><a class="back-link" href="{% url 'dashboard' %}">← <span>Overview</span></a><div class="form-heading"><h1>{% if is_edit %}Edit expense{% else %}New expense{% endif %}</h1></div>
+<form method="post" class="expense-form">{% csrf_token %}
   {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
   <div class="field-grid">
     <div class="field full-field"><label for="{{ form.title.id_for_label }}">Expense title <span>*</span></label>{{ form.title }}{% for error in form.title.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
-    <div class="field"><label for="{{ form.amount.id_for_label }}">Amount <span>*</span></label><div class="amount-input"><span>₹</span>{{ form.amount }}</div>{% for error in form.amount.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
+    <div class="field"><label for="{{ form.amount.id_for_label }}">{{ form.amount.label }} <span>*</span></label>{{ form.amount }}{% for error in form.amount.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
     <div class="field"><label for="{{ form.category.id_for_label }}">Category <span>*</span></label>{{ form.category }}{% for error in form.category.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
     <div class="field"><label for="{{ form.date.id_for_label }}">Date <span>*</span></label>{{ form.date }}{% for error in form.date.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>
     <div class="field full-field"><label for="{{ form.note.id_for_label }}">Note <span class="optional">OPTIONAL</span></label>{{ form.note }}<small class="helper">A merchant, reason, or anything else you’d like to remember.</small>{% for error in form.note.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>

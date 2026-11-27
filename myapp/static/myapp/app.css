@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font: 14px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 .app-shell { max-width: 1440px; min-height: 100vh; margin: 0 auto; padding: 0 56px; }
-.app-header { height: 68px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.app-header { position: sticky; top: 0; z-index: 20; height: 68px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: rgb(245 245 247 / 88%); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px); }
 .brand { font-size: 18px; font-weight: 650; letter-spacing: -.65px; }
 .brand span { color: var(--blue); }
 .header-actions { display: flex; align-items: center; gap: 26px; }
@@ -35,23 +35,37 @@ a { color: inherit; text-decoration: none; }
 .amount-large { margin-top: 11px; font-size: 27px; line-height: 1.15; font-weight: 620; letter-spacing: -.9px; font-variant-numeric: tabular-nums; }
 .category-large { font-size: 20px; }
 .card-foot { margin-top: auto; padding-top: 8px; color: var(--muted); font-size: 11px; }
+.breakdown-panel { padding: 18px 21px; border: 1px solid #ededf0; border-radius: 16px; background: white; }
+.breakdown-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 17px; }
+.breakdown-heading h2 { margin: 0; font-size: 13px; font-weight: 600; }
+.breakdown-heading>span { color: var(--muted); font-size: 10px; }
+.breakdown-row + .breakdown-row { margin-top: 13px; }
+.breakdown-labels { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 6px; color: #55555a; font-size: 11px; }
+.breakdown-labels small { margin-left: 5px; color: var(--muted); font-size: 10px; }
+.breakdown-track { height: 5px; overflow: hidden; border-radius: 99px; background: #ededf0; }
+.breakdown-track span { display: block; height: 100%; min-width: 2px; border-radius: inherit; background: #45454a; transition: width .3s ease; }
+.breakdown-empty { margin: 0; color: var(--muted); font-size: 11px; }
 .transactions { overflow: hidden; border: 1px solid #e9e9ed; border-radius: 16px; background: var(--paper); }
 .section-heading { min-height: 61px; display: flex; align-items: center; justify-content: space-between; padding: 0 21px; border-bottom: 1px solid #ededf0; }
 .section-heading h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.2px; }
 .results-loading { color: var(--muted); font-size: 11px; }
 .history-filter select { height: 32px; border: 1px solid var(--line); border-radius: 7px; padding: 0 25px 0 9px; background: white; color: #55555a; font: inherit; font-size: 11px; }
-.history-note { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
 .activity-label { color: #69696e; font-size: 11px; }
 .activity-deleted { color: #9a9a9f; }
-.filter-bar { min-height: 58px; display: flex; align-items: center; gap: 9px; padding: 11px 18px; border-bottom: 1px solid #ededf0; }
+.filter-bar { min-height: 58px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 11px 18px; border-bottom: 1px solid #ededf0; }
 .month-filter { display: flex; align-items: center; gap: 8px; color: #77777c; font-size: 11px; white-space: nowrap; }
+.date-range { display: grid; grid-template-columns: auto 122px auto 122px; align-items: center; gap: 6px; color: #77777c; font-size: 10px; }
+.date-range input { width: 122px; padding: 0 7px; }
 .filter-bar input, .filter-bar select { height: 34px; border: 1px solid #e5e5e9; border-radius: 7px; background-color: #fff; color: #303034; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; box-shadow: none; }
 .filter-bar input:focus, .filter-bar select:focus, .field input:focus, .field select:focus, .field textarea:focus { border-color: #9ca8b6; box-shadow: 0 0 0 3px #0071e315; outline: none; }
 .month-filter input { width: 142px; padding: 0 8px; }
-.search-box { min-width: 160px; flex: 1 1 auto; }
+.search-box { min-width: 150px; flex: 1 1 160px; }
 .search-box input { width: 100%; padding: 0 10px; }
 .filter-bar select { max-width: 168px; padding: 0 27px 0 9px; }
 .clear-link { padding: 5px; color: var(--blue); font-size: 11px; }
+.filter-submit { height: 33px; padding: 0 11px; border: 1px solid #dedee3; border-radius: 7px; background: #fff; color: #4b4b50; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.filter-submit:hover { background: #f5f5f7; }
+.filter-error { margin: 0; padding: 10px 18px; border-bottom: 1px solid #f0d7d7; background: #fffafa; color: #a23434; font-size: 11px; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 thead { background: #fbfbfc; }
@@ -80,6 +94,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .empty-state { padding: 48px 18px; text-align: center; }
 .empty-state strong { font-size: 13px; font-weight: 550; }
 .empty-state p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.empty-add { margin-top: 15px; }
 .messages { padding-top: 14px; }
 .message { padding: 10px 13px; border-radius: 8px; background: #eaf5ed; color: #286640; font-size: 12px; }
 .form-page { max-width: 610px; margin: 0 auto; padding: 38px 0 70px; }
@@ -107,7 +122,6 @@ tbody tr:last-child td { border-bottom: 0; }
 .delete-card h1 { margin: 0 0 8px; font-size: 22px; font-weight: 620; letter-spacing: -.4px; }
 .delete-card p { color: #6f6f75; font-size: 12px; line-height: 1.65; }
 .delete-card .form-actions { justify-content: center; }
-.deleted-entry .expense-title strong, .deleted-entry .category-pill, .deleted-entry .date-cell, .deleted-entry .amount-cell { color: #9a9a9f; text-decoration: line-through; }
 .htmx-indicator { opacity: 0; transition: opacity .16s ease; }
 .htmx-request.htmx-indicator { opacity: 1; }
 .htmx-swapping { opacity: .55; transition: opacity .16s ease; }
@@ -125,6 +139,8 @@ tbody tr:last-child td { border-bottom: 0; }
   .filter-bar { flex-wrap: wrap; padding: 12px; }
   .month-filter { flex: 1 1 100%; justify-content: space-between; }
   .month-filter input { width: 70%; }
+  .date-range { flex: 1 1 100%; grid-template-columns: auto minmax(90px, 1fr) auto minmax(90px, 1fr); }
+  .date-range input { width: 100%; min-width: 0; }
   .search-box { flex: 1 1 100%; }
   .filter-bar select { flex: 1 1 42%; max-width: none; }
   table { min-width: 610px; }

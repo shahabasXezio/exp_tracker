@@ -2,4 +2,7 @@
   <article class="col-12 col-sm-6 col-lg-4"><div class="summary-card total-card h-100"><span class="summary-label">Total spent</span><strong class="amount-large">₹{{ monthly_total|floatformat:2 }}</strong><span class="card-foot">{{ month_start|date:"F Y" }}</span></div></article>
   <article class="col-12 col-sm-6 col-lg-4"><div class="summary-card h-100"><span class="summary-label">Expenses</span><strong class="amount-large">{{ monthly_count }}</strong><span class="card-foot">{{ monthly_count|pluralize:"expense,expenses" }}</span></div></article>
   <article class="col-12 col-sm-6 col-lg-4"><div class="summary-card h-100"><span class="summary-label">Top category</span><strong class="amount-large category-large">{% if top_category %}{{ top_category.category }}{% else %}—{% endif %}</strong><span class="card-foot">{% if top_category %}₹{{ top_category.total|floatformat:2 }}{% else %}No expenses this month{% endif %}</span></div></article>
+  <div class="col-12"><section class="breakdown-panel" aria-label="Monthly spending by category"><div class="breakdown-heading"><h2>Spending by category</h2><span>{{ month_start|date:"F Y" }}</span></div>
+    {% for item in category_breakdown %}<div class="breakdown-row"><div class="breakdown-labels"><span>{{ item.category }}</span><span>₹{{ item.total|floatformat:2 }} <small>{{ item.share }}%</small></span></div><div class="breakdown-track"><span style="width: {{ item.share }}%"></span></div></div>{% empty %}<p class="breakdown-empty">No expenses in this month.</p>{% endfor %}
+  </section></div>
 </section>

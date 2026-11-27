@@ -7,13 +7,13 @@
         {% for expense in expenses %}
         <tr>
           <td><div class="expense-title"><span><strong>{{ expense.title }}</strong>{% if expense.note %}<small>{{ expense.note|truncatechars:48 }}</small>{% endif %}</span></div></td>
-          <td><span class="category-pill">{{ expense.category }}</span></td>
+          <td><span class="category-pill">{{ expense.get_category_display }}</span></td>
           <td class="date-cell">{{ expense.date|date:"M j, Y" }}</td>
           <td class="amount-cell">₹{{ expense.amount|floatformat:2 }}</td>
           <td><div class="row-actions"><a href="{% url 'expense_edit' expense.pk %}" title="Edit {{ expense.title }}">Edit</a><a class="delete-action" href="{% url 'expense_delete' expense.pk %}" title="Delete {{ expense.title }}">Delete</a></div></td>
         </tr>
         {% empty %}
-        <tr><td colspan="5"><div class="empty-state"><strong>{% if search or category %}No matching expenses{% else %}No expenses yet{% endif %}</strong><p>{% if search or category %}Try another search or category.{% else %}Add an expense to get started.{% endif %}</p></div></td></tr>
+        <tr><td colspan="5"><div class="empty-state"><strong>{% if search or category or date_from or date_to or filter_error %}No matching expenses{% else %}No expenses yet{% endif %}</strong><p>{% if filter_error %}Review the filter values above.{% elif search or category or date_from or date_to %}Change the title, date range, or category filter.{% else %}Add an expense to get started.{% endif %}</p><a class="button button-primary empty-add" href="{% url 'expense_create' %}">Add record</a></div></td></tr>
         {% endfor %}
       </tbody>
     </table>

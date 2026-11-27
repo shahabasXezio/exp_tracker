@@ -1,5 +1,5 @@
 {% extends 'myapp/base.html' %}
 {% block title %}Delete expense — Spendly{% endblock %}
 {% block content %}
-<div class="form-page"><a class="back-link" href="{% url 'dashboard' %}">← <span>Back to overview</span></a><div class="delete-card"><div class="eyebrow">MOVE TO HISTORY</div><h1>Remove this expense?</h1><p><strong>{{ expense.title }}</strong> will disappear from your expenses and remain visible in history until cleared.</p><form method="post">{% csrf_token %}<div class="form-actions"><a class="button button-light btn btn-outline-secondary" href="{% url 'dashboard' %}">Cancel</a><button class="button button-danger btn btn-danger" type="submit">Remove expense</button></div></form></div></div>
+<div class="form-page"><a class="back-link" href="{% url 'dashboard' %}">← <span>Overview</span></a><div class="delete-card"><h1>Delete this expense?</h1><p><strong>{{ expense.title }}</strong> will be permanently removed.</p><form method="post">{% csrf_token %}<div class="form-actions"><a class="button button-light btn btn-outline-secondary" href="{% url 'dashboard' %}">Cancel</a><button class="button button-danger btn btn-danger" type="submit">Delete expense</button></div></form></div></div>
 {% endblock %}
